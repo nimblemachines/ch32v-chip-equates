@@ -158,6 +158,43 @@ typedef enum IRQn
 #define HSE_Value             HSE_VALUE
 #define HSEStartUp_TimeOut    HSE_STARTUP_TIMEOUT
 
+/* memory mapped structure for Program Fast Interrupt Controller (PFIC) */
+typedef struct
+{
+  __I  uint32_t ISR[8];
+  __I  uint32_t IPR[8];
+  __IO uint32_t ITHRESDR;
+  __IO uint32_t RESERVED;
+  __IO uint32_t CFGR;
+  __I  uint32_t GISR;
+  __IO uint8_t VTFIDR[4];
+  uint8_t RESERVED0[12];
+  __IO uint32_t VTFADDR[4];
+  uint8_t RESERVED1[0x90];
+  __O  uint32_t IENR[8];
+  uint8_t RESERVED2[0x60];
+  __O  uint32_t IRER[8];
+  uint8_t RESERVED3[0x60];
+  __O  uint32_t IPSR[8];
+  uint8_t RESERVED4[0x60];
+  __O  uint32_t IPRR[8];
+  uint8_t RESERVED5[0x60];
+  __IO uint32_t IACTR[8];
+  uint8_t RESERVED6[0xE0];
+  __IO uint8_t IPRIOR[256];
+  uint8_t RESERVED7[0x810];
+  __IO uint32_t SCTLR;
+} PFIC_TypeDef;
+
+/* memory mapped structure for SysTick */
+typedef struct
+{
+    __IO uint32_t CTLR;
+    __IO uint32_t SR;
+    __IO uint64_t CNT;
+    __IO uint64_t CMP;
+} SYSTICK_TypeDef;
+
 /* Analog to Digital Converter */
 typedef struct
 {
@@ -874,6 +911,9 @@ typedef struct
 #if defined(CH32V20x_D8) || defined(CH32V20x_D8W)
 #define OSC_BASE                                (AHBPERIPH_BASE + 0x202C)
 #endif
+#define SYSTEM_BASE                             ((uint32_t)0xE0000000)
+#define PFIC_BASE                               (SYSTEM_BASE + 0xE000)
+#define SYSTICK_BASE                            (SYSTEM_BASE + 0xF000)
 
 /* Peripheral declaration */
 #define TIM2                                    ((TIM_TypeDef *)TIM2_BASE)
@@ -930,6 +970,8 @@ typedef struct
 #if defined(CH32V20x_D8) || defined(CH32V20x_D8W)
 #define OSC                                     ((OSC_TypeDef *)OSC_BASE)
 #endif
+#define PFIC                                    ((PFIC_TypeDef *)PFIC_BASE)
+#define SYSTICK                                 ((SYSTICK_TypeDef *)SYSTICK_BASE)
 
 
 /******************************************************************************/

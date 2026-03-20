@@ -109,30 +109,8 @@ typedef enum IRQn
     USBFS_IRQn = 59,           /* USBFS global Interrupt                               */
     USBFSWakeUp_IRQn = 60,     /* USB Host/Device WakeUp Interrupt                     */
 
-#ifdef CH32V20x_D6
     UART4_IRQn = 61,         /* UART4 global Interrupt                               */
     DMA1_Channel8_IRQn = 62, /* DMA1 Channel 8 global Interrupt                      */
-
-#elif defined(CH32V20x_D8)
-    ETH_IRQn = 61,           /* ETH global Interrupt               	                 */
-    ETHWakeUp_IRQn = 62,     /* ETH WakeUp Interrupt                       			 */
-    TIM5_IRQn = 65,          /* TIM5 global Interrupt                                */
-    UART4_IRQn = 66,         /* UART4 global Interrupt                               */
-    DMA1_Channel8_IRQn = 67, /* DMA1 Channel 8 global Interrupt                      */
-    OSC32KCal_IRQn = 68,     /* OSC32K global Interrupt                              */
-    OSCWakeUp_IRQn = 69,     /* OSC32K WakeUp Interrupt                              */
-
-#elif defined(CH32V20x_D8W)
-    ETH_IRQn = 61,           /* ETH global Interrupt               	                 */
-    ETHWakeUp_IRQn = 62,     /* ETH WakeUp Interrupt                       			 */
-    BB_IRQn = 63,            /* BLE BB global Interrupt                              */
-    LLE_IRQn = 64,           /* BLE LLE global Interrupt                             */
-    TIM5_IRQn = 65,          /* TIM5 global Interrupt                                */
-    UART4_IRQn = 66,         /* UART4 global Interrupt                               */
-    DMA1_Channel8_IRQn = 67, /* DMA1 Channel 8 global Interrupt                      */
-    OSC32KCal_IRQn = 68,     /* OSC32K global Interrupt                              */
-    OSCWakeUp_IRQn = 69,     /* OSC32K WakeUp Interrupt                              */
-#endif
 
 } IRQn_Type;
 
@@ -783,73 +761,6 @@ typedef struct
     __IO uint32_t  OTG_SR;
 } USBFSH_TypeDef;
 
-#if defined(CH32V20x_D8) || defined(CH32V20x_D8W)
-/* ETH10M Registers */
-typedef struct
-{
-    __IO uint8_t reserved1;
-    __IO uint8_t reserved2;
-    __IO uint8_t reserved3;
-    __IO uint8_t EIE;
-
-    __IO uint8_t EIR;
-    __IO uint8_t ESTAT;
-    __IO uint8_t ECON2;
-    __IO uint8_t ECON1;
-
-    __IO uint16_t ETXST;
-    __IO uint16_t ETXLN;
-
-    __IO uint16_t ERXST;
-    __IO uint16_t ERXLN;
-
-    __IO uint32_t HTL;
-    __IO uint32_t HTH;
-
-    __IO uint8_t ERXFON;
-    __IO uint8_t MACON1;
-    __IO uint8_t MACON2;
-    __IO uint8_t MABBIPG;
-
-    __IO uint16_t EPAUS;
-    __IO uint16_t MAMXFL;
-
-    __IO uint16_t MIRD;
-    __IO uint16_t reserved4;
-
-    __IO uint8_t MIERGADR;
-    __IO uint8_t MISTAT;
-    __IO uint16_t MIWR;
-
-    __IO uint32_t MAADRL;
-
-    __IO uint16_t MAADRH;
-    __IO uint16_t reserved5;
-} ETH10M_TypeDef;
-#endif
-
-#if defined(CH32V20x_D8) || defined(CH32V20x_D8W)
-/* OSC Registers */
-typedef struct
-{
-    __IO uint32_t HSE_CAL_CTRL;
-    __IO uint32_t Reserve0;
-    __IO uint16_t Reserve1;
-    __IO uint16_t LSI32K_TUNE;
-    __IO uint32_t Reserve2;
-    __IO uint32_t Reserve3;
-    __IO uint32_t Reserve4;
-    __IO uint32_t Reserve5;
-    __IO uint8_t  Reserve6;
-    __IO uint8_t  LSI32K_CAL_CFG;
-    __IO uint16_t Reserve7;
-    __IO uint16_t LSI32K_CAL_STATR;
-    __IO uint8_t  LSI32K_CAL_OV_CNT;
-    __IO uint8_t  LSI32K_CAL_CTRL;
-} OSC_TypeDef;
-
-#endif
-
 /* Peripheral memory map */
 #define FLASH_BASE                              ((uint32_t)0x08000000) /* FLASH base address in the alias region */
 #define SRAM_BASE                               ((uint32_t)0x20000000) /* SRAM base address in the alias region */
@@ -902,15 +813,11 @@ typedef struct
 #define CRC_BASE                                (AHBPERIPH_BASE + 0x3000)
 #define EXTEN_BASE                              (AHBPERIPH_BASE + 0x3800)
 #define OPA_BASE                                (AHBPERIPH_BASE + 0x3804)
-#define ETH10M_BASE                             (AHBPERIPH_BASE + 0x8000)
 
 #define USBFS_BASE                              ((uint32_t)0x50000000)
 
 #define OB_BASE                                 ((uint32_t)0x1FFFF800)
 
-#if defined(CH32V20x_D8) || defined(CH32V20x_D8W)
-#define OSC_BASE                                (AHBPERIPH_BASE + 0x202C)
-#endif
 #define SYSTEM_BASE                             ((uint32_t)0xE0000000)
 #define PFIC_BASE                               (SYSTEM_BASE + 0xE000)
 #define SYSTICK_BASE                            (SYSTEM_BASE + 0xF000)
@@ -963,13 +870,9 @@ typedef struct
 #define USBFSH                                  ((USBFSH_TypeDef *)USBFS_BASE)
 #define EXTEN                                   ((EXTEN_TypeDef *)EXTEN_BASE)
 #define OPA                                     ((OPA_TypeDef *)OPA_BASE)
-#define ETH10M                                  ((ETH10M_TypeDef *)ETH10M_BASE)
 
 #define OB                                      ((OB_TypeDef *)OB_BASE)
 
-#if defined(CH32V20x_D8) || defined(CH32V20x_D8W)
-#define OSC                                     ((OSC_TypeDef *)OSC_BASE)
-#endif
 #define PFIC                                    ((PFIC_TypeDef *)PFIC_BASE)
 #define SYSTICK                                 ((SYSTICK_TypeDef *)SYSTICK_BASE)
 
